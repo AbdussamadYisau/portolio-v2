@@ -204,3 +204,16 @@ footer{align-items:center;font-size:9px;line-height:1.6}
 /* Full-bleed paper: contain the header's top margin and paint the canvas (incl. overscroll) to match. Keep in sync with .signal --paper. */
 .portfolio{display:flow-root}
 html{background:#e4ee8a}html[data-theme=dark]{background:#24251d}
+
+/* Mobile pass: legible small labels, compact header while scrolling down, headline within margins. */
+@media(max-width:600px){
+  .portfolio .hero-meta span,.portfolio .hero-bottom span,.portfolio .contact-top span,.portfolio .lagos-clock,.portfolio .lagos-clock small,.portfolio .auto-note,.portfolio .theme-options legend,.portfolio .appearance-choice small,.portfolio .experience-type,.portfolio .music-status,.portfolio .dictionary-art small,.portfolio .site-header sup,.portfolio footer,.portfolio footer a,.portfolio .journal-heading>a,.portfolio .work-link,.portfolio .capabilities span,.portfolio .earlier-heading,.portfolio .live-card-label,.portfolio .section-heading>span,.portfolio .art-caption,.portfolio .art-index,.portfolio .control-label{font-size:10px}
+  .portfolio .glass-menu{transition:margin-bottom 200ms var(--ease-out)}
+  .portfolio .glass-menu nav{max-height:var(--nav-h,80px);overflow:hidden;transition:max-height 200ms var(--ease-out),padding-top 200ms var(--ease-out),border-top-width 200ms var(--ease-out),opacity 150ms var(--ease-out)}
+  .portfolio .glass-menu[data-compact=true]{margin-bottom:var(--nav-h,0px)}
+  .portfolio .glass-menu[data-compact=true] nav{max-height:0;padding-top:0;border-top-width:0;opacity:0}
+  .signal h1{font-size:21vw}
+  .portfolio .hero-meta,.portfolio .contact-top{flex-wrap:wrap;gap:6px 16px}
+  .portfolio .hero-meta span,.portfolio .contact-top span{white-space:nowrap}
+  .portfolio .contact-top>span:last-child{max-width:none;text-align:left}
+}

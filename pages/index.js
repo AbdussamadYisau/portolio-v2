@@ -9,7 +9,8 @@ import fallbackProjects from "../data/projects";
 import PhotoJournal from "../components/PhotoJournal";
 import LiveInterests from "../components/LiveInterests";
 import ExperienceTimeline from "../components/ExperienceTimeline";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import useCompactHeader from "../components/useCompactHeader";
 import { resolveTheme, THEME_CHOICES, THEME_STORAGE_KEY } from "../lib/theme.mjs";
 
 
@@ -39,6 +40,8 @@ export default function Home({ initialContent }) {
     loadProjects();
     return () => { controller.abort(); clearTimeout(timer); };
   }, []);
+  const headerRef = useRef(null);
+  useCompactHeader(headerRef);
   const [theme, setTheme] = useState("auto");
   const [now, setNow] = useState(null);
   useEffect(() => {
@@ -99,7 +102,7 @@ export default function Home({ initialContent }) {
       >
         <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="page-shell">
-          <header className="site-header glass-menu">
+          <header className="site-header glass-menu" ref={headerRef}>
             <a
               className="wordmark"
               href="#"
