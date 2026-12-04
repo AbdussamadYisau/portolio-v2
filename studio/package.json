@@ -8,7 +8,7 @@
     "deploy": "sanity deploy"
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "dependencies": {
     "sanity": "^6.20.0",
