@@ -81,18 +81,18 @@ export default function Home({ initialContent }) {
         <meta property="og:locale" content="en_NG" />
         <meta property="og:url" content="https://abdussamadyisau.xyz/" />
         <meta property="og:title" content="Abdussamad Yisau — Frontend Engineer" />
-        <meta property="og:description" content="Building digital things with intention. Explore my work, experience, and life outside the code." />
+        <meta property="og:description" content="Building digital tools with intention. Explore my work, experience, and life outside the code." />
         <meta property="og:image" content="https://abdussamadyisau.xyz/social-preview.png" />
         <meta property="og:image:secure_url" content="https://abdussamadyisau.xyz/social-preview.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Abdussamad Yisau — Building digital things. Frontend engineer in Lagos, Nigeria." />
+        <meta property="og:image:alt" content="Abdussamad Yisau — Building digital tools. Frontend engineer in Lagos, Nigeria." />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Abdussamad Yisau — Frontend Engineer" />
-        <meta name="twitter:description" content="Building digital things with intention. Explore my work, experience, and life outside the code." />
+        <meta name="twitter:description" content="Building digital tools with intention. Explore my work, experience, and life outside the code." />
         <meta name="twitter:image" content="https://abdussamadyisau.xyz/social-preview.png" />
-        <meta name="twitter:image:alt" content="Abdussamad Yisau — Building digital things. Frontend engineer in Lagos, Nigeria." />
+        <meta name="twitter:image:alt" content="Abdussamad Yisau — Building digital tools. Frontend engineer in Lagos, Nigeria." />
       </Head>
       <div
         className="portfolio signal font-grotesk"
@@ -158,7 +158,7 @@ export default function Home({ initialContent }) {
                     <br />
                     <span>digital</span>
                     <br />
-                    things<span className="period">.</span>
+                    tools<span className="period">.</span>
                   </h1>
                 </div>
                 <div className="hero-side">

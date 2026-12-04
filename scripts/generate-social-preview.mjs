@@ -14,7 +14,7 @@ const tree = h('div', { style: { display:'flex',flexDirection:'column',width:'10
     h('div',{style:{display:'flex',flexDirection:'column',width:790}},
       h('div',{style:{fontSize:29,letterSpacing:-1,marginBottom:20}},'Abdussamad Yisau.'),
       h('div',{style:{fontSize:84,fontWeight:900,letterSpacing:-6,lineHeight:0.95}},'Building digital'),
-      h('div',{style:{fontSize:84,fontWeight:900,letterSpacing:-6,lineHeight:0.95}},'things.')),
+      h('div',{style:{fontSize:84,fontWeight:900,letterSpacing:-6,lineHeight:0.95}},'tools.')),
     h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',background:ink,color:'#e4ee8a',width:190,height:230,transform:'rotate(4deg)',boxShadow:'10px 10px 0 #6244e6'}},
       h('svg',{width:130,height:130,viewBox:'0 0 100 100',fill:'none'},h('path',{d:'M50 3v94M3 50h94M17 17l66 66M17 83l66-66',stroke:'#e4ee8a',strokeWidth:13})))),
   h('div',{style:{display:'flex',width:1090,justifyContent:'space-between',borderTop:`2px solid ${ink}`,paddingTop:19,fontSize:16,letterSpacing:1}},
