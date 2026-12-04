@@ -10,6 +10,7 @@ import PhotoJournal from "../components/PhotoJournal";
 import LiveInterests from "../components/LiveInterests";
 import ExperienceTimeline from "../components/ExperienceTimeline";
 import { useEffect, useState } from "react";
+import { resolveTheme, THEME_CHOICES, THEME_STORAGE_KEY } from "../lib/theme.mjs";
 
 
 
@@ -42,8 +43,8 @@ export default function Home({ initialContent }) {
   const [now, setNow] = useState(null);
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("ay-appearance") || "{}");
-      if (["auto", "light", "dark"].includes(saved.theme))
+      const saved = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || "{}");
+      if (THEME_CHOICES.includes(saved.theme))
         setTheme(saved.theme);
     } catch {}
     const tick = () => setNow(new Date());
@@ -55,17 +56,16 @@ export default function Home({ initialContent }) {
   function changeTheme(value) {
     setTheme(value);
     try {
-      localStorage.setItem("ay-appearance", JSON.stringify({ theme: value }));
+      localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ theme: value }));
     } catch {}
   }
-  const resolvedTheme =
-    theme === "auto"
-      ? now && (now.getHours() < 7 || now.getHours() >= 19)
-        ? "dark"
-        : "light"
-      : theme;
+  // Null until the client clock is known, so the pre-paint theme from _document is never overwritten early.
+  const resolvedTheme = now ? resolveTheme(theme, now) : null;
   useEffect(() => {
-    document.documentElement.style.colorScheme = resolvedTheme;
+    if (!resolvedTheme) return;
+    const root = document.documentElement;
+    root.setAttribute("data-theme", resolvedTheme);
+    root.style.colorScheme = resolvedTheme;
   }, [resolvedTheme]);
   return (
     <>
@@ -96,7 +96,6 @@ export default function Home({ initialContent }) {
       </Head>
       <div
         className="portfolio signal font-grotesk"
-        data-theme={resolvedTheme}
       >
         <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="page-shell">
